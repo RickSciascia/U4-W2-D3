@@ -12,5 +12,27 @@ public class Customer {
         this.tier = tier;
         this.id = idCounter++;
     }
+//    GETTER
+
+    public long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getTier() {
+        return tier;
+    }
+//    SETTER
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setTier(int tier) {
+        this.tier = tier;
+    }
 }
 

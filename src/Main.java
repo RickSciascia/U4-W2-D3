@@ -1,7 +1,10 @@
+import entities.Customer;
+import entities.Order;
 import entities.Product;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 public class Main {
     public static void main(String[] args) {
@@ -18,12 +21,27 @@ public class Main {
         Product generic1 = new Product("Acqua CLAUDIA x6","Bevande",2.50);
         Product generic2 = new Product("Carta Igienica","Igiene Casa",4.00);
         ArrayList<Product> storeList = new ArrayList<>(List.of(b1,b2,b3,b4,baby1,baby2,baby3,boys1,boys2,boys3,generic1,generic2));
+        ArrayList<Product> orderList1 = new ArrayList<>(List.of(generic1,generic2,baby1,baby2,baby3));
+        ArrayList<Product> orderList2 = new ArrayList<>(List.of(generic1,generic2,baby3,boys2));
+        ArrayList<Product> oL3 = new ArrayList<>(List.of(boys1,boys3,b2));
         List<Product> arrayDiBooks = storeList.stream()
                 .filter(product -> product.getCategory().equals("Books"))
                 .filter(product -> product.getPrice()>100).toList();
+        System.out.println("Es.1");
         System.out.println(storeList);
         System.out.println(arrayDiBooks);
+        Customer c1 = new Customer("Pippo Franco",1);
+        Customer c2 = new Customer("Claudio Bisio",2);
+        Customer c3 = new Customer("Alessia Marcuzzi",1);
+        Customer c4 = new Customer("Gerry Scotti",2);
 
+        Order o1 = new Order(storeList,c4);
+        Order o2 = new Order(orderList1,c3);
+        Order o3 = new Order(orderList2,c2);
+        Order o4 = new Order(oL3,c1);
+        ArrayList<Order> orders = new ArrayList<>(List.of(o1,o2,o3,o4));
+        System.out.println("Es.2");
+        List<Product> = orders.stream().forEach(order -> order.getProductsList());
 //        System.out.println(b1);
 //        System.out.println(b3);
 //        System.out.println(generic1);
