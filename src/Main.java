@@ -41,7 +41,9 @@ public class Main {
         Order o4 = new Order(oL3,c1);
         ArrayList<Order> orders = new ArrayList<>(List.of(o1,o2,o3,o4));
         System.out.println("Es.2");
-        List<Product> = orders.stream().forEach(order -> order.getProductsList());
+        List<Product> listaOrdiniBaby = orders.forEach(order -> order.getProductsList()
+                .stream().filter(product -> product.getCategory().equals("Baby")));
+        System.out.println(listaOrdiniBaby);
 //        System.out.println(b1);
 //        System.out.println(b3);
 //        System.out.println(generic1);
